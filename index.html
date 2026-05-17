@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>21 shots MEDIA 1921 </title>
+
+<style>
+
+/* =========================================================
+   🌑 GLOBAL STYLES (BASE DESIGN SYSTEM)
+========================================================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+/* Body styling (dark cinematic theme) */
+body{
+  background:#0a0a0a;
+  color:white;
+  scroll-behavior:smooth;
+}
+
+/* =========================================================
+   🧭 NAVBAR (FIXED TOP MENU)
+========================================================= */
+
+header{
+  position:fixed; /* stays on top */
+  top:0;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 25px;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+
+/* Logo styling */
+.logo{
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+/* Navigation links */
+.nav{
+  display:flex;
+  list-style:none;
+}
+
+.nav li a{
+  color:white;
+  text-decoration:none;
+  margin:0 15px;
+  transition:0.3s;
+}
+
+/* Hover effect for links */
+.nav li a:hover{
+  color:gray;
+  transform:scale(1.1);
+}
+
+/* Mobile menu icon */
+.menu-toggle{
+  display:none;
+  font-size:26px;
+  cursor:pointer;
+}
+
+/* =========================================================
+   🎬 HERO SECTION (FULL SCREEN VIDEO)
+========================================================= */
+
+.hero{
+  height:100vh;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Background video */
+.hero video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(40%);
+}
+
+/* Hero text overlay */
+.hero-text{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  animation:zoomIn 2s ease;
+}
+
+/* Hero title */
+.hero-text h1{
+  font-size:3rem;
+  letter-spacing:3px;
+}
+
+/* Hero subtitle */
+.hero-text p{
+  margin-top:10px;
+  color:#bbb;
+}
+
+/* =========================================================
+   🎞️ FILTER BUTTONS (GALLERY CONTROL)
+========================================================= */
+
+.filters{
+  text-align:center;
+  padding:20px;
+  margin-top:20px;
+}
+
+/* Buttons style */
+.filters button{
+  padding:10px 15px;
+  margin:5px;
+  border:none;
+  background:#222;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+/* Button hover animation */
+.filters button:hover{
+  background:white;
+  color:black;
+  transform:scale(1.1);
+}
+
+/* =========================================================
+   🖼️ IMAGE GALLERY (GRID SYSTEM)
+========================================================= */
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:10px;
+  padding:20px;
+}
+
+/* Gallery images */
+.gallery img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  cursor:pointer;
+  transition:0.4s;
+}
+
+/* Zoom effect on hover */
+.gallery img:hover{
+  transform:scale(1.08);
+}
+
+/* =========================================================
+   🎬 VIDEO SECTION (CARDS)
+========================================================= */
+
+.videos{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+  padding:20px;
+}
+
+/* Video card */
+.video-card{
+  width:250px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+/* Hover zoom */
+.video-card:hover{
+  transform:scale(1.05);
+}
+
+/* =========================================================
+   🖼️ LIGHTBOX (IMAGE POPUP)
+========================================================= */
+
+#lightbox{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+
+/* Lightbox image */
+#lightbox img{
+  max-width:90%;
+  max-height:90%;
+}
+
+/* =========================================================
+   🎥 VIDEO POPUP (FULLSCREEN PLAYER)
+========================================================= */
+
+#videoBox{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.95);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+
+/* Video player */
+#videoPlayer{
+  width:80%;
+}
+
+/* =========================================================
+   💬 WHATSAPP FLOATING BUTTON
+========================================================= */
+
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:22px;
+  text-decoration:none;
+  z-index:1000;
+  transition:0.3s;
+}
+
+/* Hover animation */
+.whatsapp:hover{
+  transform:scale(1.1);
+}
+
+/* =========================================================
+   ✨ ANIMATIONS
+========================================================= */
+
+/* Hero zoom animation */
+@keyframes zoomIn{
+  from{
+    transform:translate(-50%,-50%) scale(0.5);
+    opacity:0;
+  }
+  to{
+    transform:translate(-50%,-50%) scale(1);
+    opacity:1;
+  }
+}
+
+/* =========================================================
+   📱 MOBILE RESPONSIVE DESIGN
+========================================================= */
+
+@media(max-width:768px){
+
+  /* Hide nav by default on mobile */
+  .nav{
+    position:absolute;
+    top:60px;
+    right:0;
+    background:black;
+    flex-direction:column;
+    width:200px;
+    display:none;
+  }
+
+  /* Show nav when active */
+  .nav.show{
+    display:flex;
+  }
+
+  /* Show menu icon */
+  .menu-toggle{
+    display:block;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+   🧭 NAVBAR SECTION
+========================================================= -->
+
+<header>
+  <div class="logo">21 SHOTS</div>
+
+  <!-- Mobile menu icon -->
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+  <!-- Navigation links -->
+  <ul class="nav" id="nav">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</header>
+
+<!-- =========================================================
+   🎬 HERO SECTION
+========================================================= -->
+
+<section class="hero" id="home">
+
+  <!-- Background video (replace with your real showreel) -->
+  <video autoplay muted loop >
+    <source src="lix 1.mp4">
+  </video>
+
+  <!-- Hero text overlay -->
+  <div class="hero-text">
+    <h1>21 SHOTS MEDIA 1921</h1>
+    <p> <b>Storytelling • Visual Emotion • Film Craft</b></p>
+  </div>
+
+</section>
+
+<!-- =========================================================
+   🎞️ FILTER BUTTONS
+========================================================= -->
+
+<section class="filters">
+
+  <!-- Filter categories -->
+  <button onclick="filterGallery('all')">All</button>
+  <button onclick="filterGallery('wedding')">Wedding</button>
+  <button onclick="filterGallery('event')">Event</button>
+  <button onclick="filterGallery('commercial')">Commercial</button>
+
+</section>
+
+<!-- =========================================================
+   🖼️ IMAGE GALLERY
+========================================================= -->
+
+<section class="gallery" id="gallery">
+
+  <!-- Images with categories -->
+  <img src="wed.jpg" class="wedding" onclick="openImage(this)">
+  <img src="events.jpg" class="event" onclick="openImage(this)">
+  <img src="Busy today with mobile fittings across the Gold….jpg" class="commercial" onclick="openImage(this)">
+  <img src="513480795025220139.jpg" class="wedding" onclick="openImage(this)">
+
+</section>
+
+<!-- =========================================================
+   🎬 VIDEO SECTION
+========================================================= -->
+
+<section class="videos" id="videos">
+
+  <!-- Video card -->
+  <div class="video-card" onclick="openVideo('POST MERCY.MP4')">
+    <img src="thumb1.jpg">
+    <p>Wedding Film</p>
+  </div>
+
+  <!-- Video card -->
+  <div class="video-card" onclick="openVideo('josphine.mp4')">
+    <img src="thumb2.jpg">
+    <p>Commercial Ad</p>
+  </div>
+
+</section>
+
+<!-- =========================================================
+   📞 CONTACT SECTION
+========================================================= -->
+
+<section id="contact">
+
+  <h2>Contact Us</h2>
+  <p>📞 0700408007 / 0773513537</p>
+  <p>📧 stevewizzie93@gmail.com</p>
+
+</section>
+
+<!-- =========================================================
+   💬 WHATSAPP FLOATING BUTTON
+========================================================= -->
+
+<a class="whatsapp" href="https://wa.me/256700408007">
+  💬
+</a>
+
+<!-- =========================================================
+   🖼️ IMAGE LIGHTBOX (POPUP)
+========================================================= -->
+
+<div id="lightbox" onclick="closeImage()">
+  <img id="lightboxImg">
+</div>
+
+<!-- =========================================================
+   🎥 VIDEO POPUP
+========================================================= -->
+
+<div id="videoBox" onclick="closeVideo()">
+  <video id="videoPlayer" controls></video>
+</div>
+
+<!-- =========================================================
+   ⚙️ JAVASCRIPT LOGIC
+========================================================= -->
+
+<script>
+
+/* =========================
+   📱 MOBILE MENU TOGGLE
+========================= */
+function toggleMenu(){
+  document.getElementById("nav").classList.toggle("show");
+}
+
+/* =========================
+   🖼️ OPEN IMAGE LIGHTBOX
+========================= */
+function openImage(img){
+  document.getElementById("lightbox").style.display = "flex";
+  document.getElementById("lightboxImg").src = img.src;
+}
+
+/* Close image popup */
+function closeImage(){
+  document.getElementById("lightbox").style.display = "none";
+}
+
+/* =========================
+   🎥 OPEN VIDEO POPUP
+========================= */
+function openVideo(src){
+  document.getElementById("videoBox").style.display = "flex";
+  document.getElementById("videoPlayer").src = src;
+}
+
+/* Close video popup */
+function closeVideo(){
+  document.getElementById("videoBox").style.display = "none";
+}
+
+/* =========================
+   🎞️ FILTER GALLERY
+========================= */
+function filterGallery(category){
+
+  let images = document.querySelectorAll(".gallery img");
+
+  images.forEach(img => {
+
+    // show all
+    if(category === "all"){
+      img.style.display = "block";
+    }
+
+    // show matching category only
+    else{
+      img.style.display = img.classList.contains(category)
+      ? "block"
+      : "none";
+    }
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>
